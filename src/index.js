@@ -6,6 +6,7 @@ import { purchaseOrderLabel, processShippingLabels } from "./labels.js";
 import { listReviews,reviewAccess,submitReview,previewReviewAccess } from "./reviews.js";
 import {collectFunnel} from './funnel.js';
 import {admin as adminApi} from './admin.js';
+import {ADMIN_HTML} from './admin-page.js';
 
 export default {
   async scheduled(event,env,ctx) {
@@ -20,6 +21,8 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if(url.pathname==='/admin.html'||url.pathname==='/admin')return new Response(ADMIN_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
 
     if(url.pathname.startsWith('/api/admin/')){
       try{return await adminApi(request,env,url);}
