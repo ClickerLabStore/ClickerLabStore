@@ -5,6 +5,7 @@ import { reconcileCheckouts } from "./reconciliation.js";
 import { purchaseOrderLabel, processShippingLabels } from "./labels.js";
 import { listReviews,reviewAccess,submitReview,previewReviewAccess } from "./reviews.js";
 import {collectFunnel} from './funnel.js';
+import {admin as adminApi} from './admin.js';
 
 export default {
   async scheduled(event,env,ctx) {
@@ -19,6 +20,11 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if(url.pathname.startsWith('/api/admin/')){
+      try{return await adminApi(request,env,url);}
+      catch{return Response.json({error:'Admin service temporarily unavailable.'},{status:503,headers:{'Cache-Control':'no-store'}});}
+    }
 
     if(url.pathname==='/api/funnel'){
       if(request.method!=='POST')return new Response('Method not allowed',{status:405});
