@@ -19,7 +19,7 @@ export async function admin(request,env,url){
     let body;try{body=await guarded.request.json();}catch{return json({error:'Invalid request.'},400);}
     if(typeof body.password!=='string'||body.password.length>256||!equal(body.password,env.ADMIN_PASSWORD))return json({error:'Incorrect password.'},401);
     const expiry=Math.floor(Date.now()/1000)+SESSION_SECONDS,token=await sessionToken(env.ADMIN_PASSWORD,expiry);
-    return json({ok:true},{200,headers:{'Set-Cookie':COOKIE+'='+encodeURIComponent(token)+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age='+SESSION_SECONDS}});
+    return json({ok:true},200,{'Set-Cookie':COOKIE+'='+encodeURIComponent(token)+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age='+SESSION_SECONDS});
   }
   if(!await authorized(request,env))return json({error:'Please log in again.'},401);
   if(url.pathname==='/api/admin/inventory'){
