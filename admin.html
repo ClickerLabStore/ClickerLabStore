@@ -13,6 +13,7 @@
 </main>
 <dialog id="confirm-dialog" class="confirm-dialog"><div class="confirm-inner"><div class="confirm-icon">↔</div><h3 id="confirm-title">Confirm inventory change</h3><p id="confirm-copy">Please review this adjustment before saving.</p><div id="confirm-detail" class="confirm-detail"></div><div class="confirm-actions"><button id="confirm-cancel" class="btn" type="button">Cancel</button><button id="confirm-yes" class="btn danger" type="button">Confirm change</button></div></div></dialog>
 <script>
+const clickSound=new Audio('/clicky-click.wav');clickSound.preload='auto';document.addEventListener('click',()=>{const sound=clickSound.cloneNode();sound.volume=.35;sound.play().catch(()=>{})},true);
 const $=id=>document.getElementById(id),escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(path,body){const options={method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{}};if(body)options.body=JSON.stringify(body);const response=await fetch('/api/admin/'+path,options);let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'Request failed.');return data}
 function showDashboard(){ $('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');load()}
